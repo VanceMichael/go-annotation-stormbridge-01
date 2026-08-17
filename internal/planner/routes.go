@@ -41,7 +41,7 @@ func RankRoutes(routes []domain.RouteCandidate, policy Policy, now time.Time) ([
 	if len(routes) == 0 {
 		return nil, fmt.Errorf("%w: no route candidates", domain.ErrRouteUnavailable)
 	}
-	ordered := routes
+	ordered := append([]domain.RouteCandidate(nil), routes...)
 	sort.SliceStable(ordered, func(i, j int) bool {
 		return ordered[i].ExpectedMinutes < ordered[j].ExpectedMinutes
 	})
